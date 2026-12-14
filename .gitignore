@@ -1,0 +1,18 @@
+# Files and folders Git must never track.
+# One pattern per line. Examples of the syntax:
+#   name/     a folder
+#   *.ext     every file with that extension
+#   name      a file with exactly that name
+ 
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+.env
+*.docx
+
+/data/
+checkpoints/
+.ipynb_checkpoints/
+*.safetensors

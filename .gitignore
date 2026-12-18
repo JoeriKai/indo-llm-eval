@@ -11,6 +11,8 @@ __pycache__/
 
 .env
 *.docx
+docs/SHORTCUTS.md
+CLAUDE.md
 
 /data/
 checkpoints/

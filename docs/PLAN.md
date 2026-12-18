@@ -10,14 +10,14 @@
 - Choose prompts and models on validation. Report on test.
 - The answer parser accepts Indonesian and English labels.
 - Compare against simple baselines before trusting an LLM score.
-- Remove from train any text that also appears in validation.
+- Remove from train any text that also appears in validation or test. Compare texts only; never look at test labels.
 - Measure latency on single requests, not batches.
 
 ## Progress
 
 ### 14-15 Dec
-- [ ] 1. Git, virtual environment, pinned packages
-- [ ] 2. Data script: download, clean, save splits
+- [x] 1. Git, virtual environment, pinned packages
+- [x] 2. Data script: download, clean, save splits
 
 ### 16-17 Dec
 - [ ] 3. Baselines: majority class, TF-IDF + logistic regression
@@ -40,6 +40,34 @@
 
 ### 29-30 Dec
 - Buffer
+
+## Review checklist
+
+Check these before ticking a step.
+
+**Data (2)**
+- Raw row counts match the source: train 11,000, valid 1,260, test 500.
+- The script prints how many train rows it removed for each reason: repeated, in validation, in test.
+- Repeated texts with different labels: decide what to do and write the decision down.
+- Count the texts shared by validation and test.
+
+**Baselines (3)**
+- Fit on train only, score on validation.
+- Report accuracy, macro-F1 and the label distribution.
+
+**Prompting and parser (4, 5, 7)**
+- Few-shot examples come from train only.
+- Parser tests cover Indonesian and English labels, negation ("tidak positif"), extra words and empty output.
+- Invalid answers count as wrong and stay in the total. Report the invalid rate.
+- Every run uses the same decoding settings (greedy, same `max_new_tokens`).
+
+**Test run (8)**
+- The model and prompt are chosen on validation and written down before the test run.
+- Test is scored once. McNemar compares predictions on the same rows.
+
+**Serving (9, 10)**
+- The model loads once at startup, not on every request.
+- Latency is measured one request at a time.
 
 ## Deferred
 

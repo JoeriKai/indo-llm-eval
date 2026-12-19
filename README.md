@@ -19,3 +19,4 @@ pip install -r requirements.txt
 python src/data.py
 python -m pytest
 ruff check .
+```

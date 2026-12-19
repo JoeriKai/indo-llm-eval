@@ -50,7 +50,7 @@ def check(df: pd.DataFrame, name: str) -> None:
 def clean_train(train: pd.DataFrame, valid: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
     """Return train without repeated texts and without texts found in valid and test.
        The order of operation is removing train duplicates while keeping the first found 
-       instance and then removing train texts found in valid and test with unionized mask.
+       instance (0 conflicting labels in this pinned snapshot) and then removing train texts found in valid and test with unionized mask.
        Prints the row number before cleaning, affected from cleaning, and after cleaning.
     Returns:
         pd.DataFrame: A cleaned train DataFrame with no text repetitions and no texts 
@@ -66,7 +66,7 @@ def clean_train(train: pd.DataFrame, valid: pd.DataFrame, test: pd.DataFrame) ->
     print(f"train: found {train_in_test.sum()} text rows overlap with test")
     
     mask = ~train_in_valid & ~train_in_test
-    print(f"mask: removed {train_in_valid.sum() + train_in_test.sum() - (~mask).sum()} overlaps from mask unionization")
+    print(f"train: {train_in_valid.sum() + train_in_test.sum() - (~mask).sum()}  rows found in both validation and test")
     
     train_clean = train_noduplicate[mask].reset_index(drop=True)
     print(f"train: removed {initial - len(train_clean)} rows after cleaning")

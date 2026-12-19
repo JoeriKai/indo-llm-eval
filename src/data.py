@@ -4,14 +4,10 @@ Run from the project folder:  python src/data.py
 """
 
 from pathlib import Path
+from src.paths import RAW_DIR, PROCESSED_DIR
 from urllib.request import urlretrieve
 
 import pandas as pd
-
-# Paths are built from this file's location, not from wherever you run it.
-ROOT = Path(__file__).resolve().parents[1]
-RAW_DIR = ROOT / "data" / "raw"
-PROCESSED_DIR = ROOT / "data" / "processed"
 
 # Pinned to one commit, so the data cannot change without us noticing.
 BASE_URL = (

@@ -1,0 +1,47 @@
+{
+  "dataset": {
+    "train_rows": 10919,
+    "valid_rows": 1260,
+    "train_class_proportion": {
+      "positive": 0.5839,
+      "negative": 0.312,
+      "neutral": 0.104
+    },
+    "labels": [
+      "positive",
+      "neutral",
+      "negative"
+    ]
+  },
+  "config": {
+    "random_state": 42,
+    "dummy_strategy": "most_frequent",
+    "tfidf_max_iter": 1000
+  },
+  "majority_class": {
+    "accuracy": 0.5833333333333334,
+    "macro_f1": 0.24561403508771928,
+    "positive_precision": 0.5833333333333334,
+    "positive_recall": 1.0,
+    "positive_f1": 0.7368421052631579,
+    "neutral_precision": 0.0,
+    "neutral_recall": 0.0,
+    "neutral_f1": 0.0,
+    "negative_precision": 0.0,
+    "negative_recall": 0.0,
+    "negative_f1": 0.0
+  },
+  "tfidf_logreg": {
+    "accuracy": 0.873015873015873,
+    "macro_f1": 0.8342225197421153,
+    "positive_precision": 0.9038718291054739,
+    "positive_recall": 0.9210884353741496,
+    "positive_f1": 0.9123989218328841,
+    "neutral_precision": 0.8787878787878788,
+    "neutral_recall": 0.6641221374045801,
+    "neutral_f1": 0.7565217391304347,
+    "negative_precision": 0.8155339805825242,
+    "negative_recall": 0.8527918781725888,
+    "negative_f1": 0.8337468982630273
+  }
+}

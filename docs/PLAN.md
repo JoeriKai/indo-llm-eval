@@ -19,26 +19,28 @@
 - [x] 1. Git, virtual environment, pinned packages
 - [x] 2. Data script: download, clean, save splits
 
-### 16-17 Dec
-- [ ] 3. Baselines: majority class, TF-IDF + logistic regression
+### 16-23 Dec
+- [x] 3. Baselines: majority class, TF-IDF + logistic regression
+
+Re-planned on 23 Dec, about five days behind. The LLM steps come first. FastAPI and Docker can move into the January buffer.
+
+### 23-24 Dec
 - [ ] 4. One prompt on 20 examples, in a notebook
-
-### 18-19 Dec
 - [ ] 5. Parser and metrics, with pytest
+
+### 25-26 Dec
 - [ ] 6. GitHub Actions
-
-### 20-23 Dec
 - [ ] 7. Eval harness on validation (Qwen2.5 0.5B and 1.5B)
-- [ ] 8. Test run, McNemar, error analysis
-
-### 24-26 Dec
-- [ ] 9. FastAPI service
-- [ ] 10. Docker
 
 ### 27-28 Dec
+- [ ] 8. Test run, McNemar, error analysis
+
+### 29-31 Dec
+- [ ] 9. FastAPI service
+- [ ] 10. Docker
 - [ ] 11. README
 
-### 29-30 Dec
+### 1-7 Jan
 - Buffer
 
 ## Review checklist

@@ -4,10 +4,11 @@ Run from the project folder:  python src/data.py
 """
 
 from pathlib import Path
-from src.paths import RAW_DIR, PROCESSED_DIR
 from urllib.request import urlretrieve
 
 import pandas as pd
+
+from src.paths import PROCESSED_DIR, RAW_DIR
 
 # Pinned to one commit, so the data cannot change without us noticing.
 BASE_URL = (

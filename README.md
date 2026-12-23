@@ -16,7 +16,8 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-python src/data.py
+python -m src.data
+python -m src.baseline
 python -m pytest
 ruff check .
 ```
